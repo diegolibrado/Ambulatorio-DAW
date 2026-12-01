@@ -1,12 +1,14 @@
 -- Importar en una base nueva (no elimina datos existentes).
 CREATE DATABASE IF NOT EXISTS ambulatorio_clase CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ambulatorio_clase;
+
 CREATE TABLE medico (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre_apellido VARCHAR(150) NOT NULL,
     especialidad VARCHAR(100) NOT NULL,
     contrasena VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB;
+
 CREATE TABLE paciente (
     id INT AUTO_INCREMENT PRIMARY KEY,
     dni VARCHAR(20) NOT NULL UNIQUE,
@@ -15,6 +17,7 @@ CREATE TABLE paciente (
     sexo VARCHAR(30) NOT NULL,
     contrasena VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB;
+
 -- Relación N:M: médicos autorizados para cada paciente.
 CREATE TABLE paciente_medico (
     id_paciente INT NOT NULL,
@@ -23,6 +26,7 @@ CREATE TABLE paciente_medico (
     FOREIGN KEY (id_paciente) REFERENCES paciente(id),
     FOREIGN KEY (id_medico) REFERENCES medico(id)
 ) ENGINE=InnoDB;
+
 CREATE TABLE consulta (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_medico INT NOT NULL,
@@ -38,6 +42,7 @@ CREATE TABLE consulta (
 CREATE TABLE medicamento (
     nombre VARCHAR(150) PRIMARY KEY
 ) ENGINE=InnoDB;
+
 -- Se descompone la posología del modelo original en campos consultables.
 CREATE TABLE receta (
     id_consulta INT NOT NULL,
@@ -52,6 +57,7 @@ CREATE TABLE receta (
     FOREIGN KEY (id_consulta) REFERENCES consulta(id),
     FOREIGN KEY (nombre_medicamento) REFERENCES medicamento(nombre)
 ) ENGINE=InnoDB;
+
 -- Datos totalmente ficticios para pruebas. Contraseña común: Demo1234.
 INSERT INTO medico (id,nombre_apellido,especialidad,contrasena) VALUES
 (1,'Ana Martín','CABECERA','$2y$12$y0s7XX1pSWzl6dX4I6g8Q.0ZIEOEHqdpQUEZW4jRmx8q4W/8GGtWC'),
