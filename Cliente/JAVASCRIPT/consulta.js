@@ -50,7 +50,7 @@ window.onload = function () {
     }
 
     // Controlamos que si se entra sin ?id = ..., se le devuelve a medico.html
-    if(idConsulta = null || idConsulta == ""){
+    if(idConsulta == null || idConsulta == ""){
         location.href = "medico.html";
         return;
     }
@@ -73,7 +73,7 @@ window.onload = function () {
 
 // Recupera los datos fijos, los sintomas previos y los especialistas
 function cargarDatosConsulta() {
-    fetch("../..Sevidor/PUBLIC/API/consulta.php?id=" + idConsulta)
+    fetch("../../Servidor/PUBLIC/API/consulta.php?id=" + idConsulta)
         .then(function (respuesta){
             return respuesta.json();
         })
@@ -91,10 +91,10 @@ function cargarDatosConsulta() {
             spanFecha.textContent = datos.consulta.fecha;
 
             // Precargamos la sintomatologia en el textarea.
-            inputSintomatologia.value = datos.consulta.inputSintomatologia;
+            inputSintomatologia.value = datos.consulta.sintomatologia;
 
             // Si la consulta ya estaba realizada, deshabilitamos Registrar
-            if(datos.consulta.estado == "realizado"){
+            if(datos.consulta.estado == "realizada"){
                 mensajeConsulta.style.color = "#b42318";
                 mensajeConsulta.textContent = "Esta consulta ya fue registrada anteriormente";
                 btnRegistrar.disabled = true;
@@ -106,7 +106,7 @@ function cargarDatosConsulta() {
                 let opcion = document.createElement("option");
                 opcion.value = esp.id;
                 let textoOpcion = document.createTextNode(esp.nombre_apellido + " (" + esp.especialidad + ")");
-                opcion.appendChild("textoOpcion");
+                opcion.appendChild(textoOpcion);
                 selectEspecialista.appendChild(opcion);
             }
         })
@@ -129,7 +129,8 @@ function cargarCatalogoMedicamentos() {
                     let opcion = document.createElement("option");
                     opcion.value = med.nombre;
                     let textoOpcion = document.createTextNode(med.nombre);
-                    opcion.appendChild(opcion);
+                    opcion.appendChild(textoOpcion);
+                    selectMedicamento.appendChild(opcion);
                 }
             }
         })
@@ -167,7 +168,7 @@ function anadirMedicacionALista() {
     let indiceSeleccionado = selectMedicamento.selectedIndex;
     if (indiceSeleccionado == null || indiceSeleccionado == 0) {
         errorMedicacion.textContent = "Debes seleccionar un medicamento.";
-        returnM
+        return;
     }
     let medicamento = selectMedicamento.options[indiceSeleccionado].value;
 
@@ -197,6 +198,7 @@ function anadirMedicacionALista() {
     }
 
     // Comprobamos el numero de dias segun si el checkbox de cronica esta marcado o no
+    let diasNumero;
     if (esCronica == true) {
         diasNumero = 365;
     } else {
@@ -210,6 +212,7 @@ function anadirMedicacionALista() {
         }
 
         // Extraemos el numero entero y comprobamos que sea un numero int
+        diasNumero = parseInt(diasTexto, 10);
         if (isNaN(diasNumero) || diasNumero <= 0) {
             errorMedicacion.textContent = "Introduce un numero de dias valido (Ej: 3 dias, 14 dias...).";
         }
@@ -394,7 +397,7 @@ function registrarConsulta(evento) {
         }
 
         derivacion = {
-            id_medico: selectEspecialista.option[indiceEspecialista].value,
+            id_medico: selectEspecialista.options[indiceEspecialista].value,
             fecha: fechaDerivacion,
             motivo: motivoDerivacion.trim()
         };
