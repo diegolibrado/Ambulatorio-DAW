@@ -215,6 +215,7 @@ function anadirMedicacionALista() {
         diasNumero = parseInt(diasTexto, 10);
         if (isNaN(diasNumero) || diasNumero <= 0) {
             errorMedicacion.textContent = "Introduce un numero de dias valido (Ej: 3 dias, 14 dias...).";
+            return;
         }
     }
 
