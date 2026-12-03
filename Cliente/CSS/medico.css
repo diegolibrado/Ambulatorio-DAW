@@ -110,6 +110,7 @@ td a:hover {
     background-color: #f2f5f7;
     border-radius: 8px;
     color: #333333;
+    font-style: italic;
 }
 
 /* Mensaje de error en rojo */

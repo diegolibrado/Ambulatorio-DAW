@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Médico</title>
     <link rel="stylesheet" href="../CSS/medico.css">
+    <script src="../JAVASCRIPT/medico.js"></script>
 </head>
 <body>
 
@@ -25,22 +26,17 @@
 
         <section>
             <h2>Consultas de hoy</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Paciente</th>
-                        <th>Sintomatología previa</th>
-                    </tr>
-                </thead>
-                <tbody id="tablaConsultas">
-                </tbody>
+            <table id="tablaConsultas">
+                <tr>
+                    <th>ID</th>
+                    <th>Paciente</th>
+                    <th>Sintomatología previa</th>
+                </tr>
             </table>
             <p id="sinConsultas"></p>
             <p id="error"></p>
         </section>
     </main>
 
-    <script src="../JAVASCRIPT/medico.js"></script>
 </body>
 </html>
