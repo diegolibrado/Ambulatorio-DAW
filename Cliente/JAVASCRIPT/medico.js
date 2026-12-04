@@ -1,6 +1,7 @@
 // Esperamos a que la página cargue completamente antes de acceder al DOM
 window.onload = function () {
     // Cogemos los elementos de la página por su id
+    let nombreMedicoCabecera = document.getElementById("nombreMedicoCabecera");
     let nombreMedico = document.getElementById("nombreMedico");
     let especialidadMedico = document.getElementById("especialidadMedico");
     let citasSemana = document.getElementById("citasSemana");
@@ -12,12 +13,12 @@ window.onload = function () {
     // Pedimos los datos del médico y sus consultas por GET mediante fetch
     fetch("../../Servidor/PUBLIC/API/medico.php")
     .then(function (respuesta) {
-        // Convertimos la respuesta de PHP a objeto JS
         return respuesta.json();
     })
     .then(function (datos) {
-        // Si todo ha ido bien, rellenamos la página; si no, mostramos el error
         if (datos.ok == true) {
+            // Rellenamos el nombre tanto en la cabecera como en la tarjeta de datos
+            nombreMedicoCabecera.innerText = datos.medico.nombre_apellido;
             nombreMedico.innerText = datos.medico.nombre_apellido;
             especialidadMedico.innerText = datos.medico.especialidad;
             citasSemana.innerText = datos.citasSemana;
@@ -26,6 +27,9 @@ window.onload = function () {
             if (datos.consultasHoy.length == 0) {
                 sinConsultas.innerText = "No tienes consultas programadas para hoy.";
             } else {
+                // Ocultamos la cajita gris si sí hay consultas
+                sinConsultas.style.display = "none";
+
                 // Recorremos el array de consultas de hoy con un bucle for
                 for (let i = 0; i < datos.consultasHoy.length; i++) {
                     let cita = datos.consultasHoy[i];
@@ -61,10 +65,12 @@ window.onload = function () {
                 }
             }
         } else {
+            sinConsultas.style.display = "none";
             error.innerText = datos.mensaje;
         }
     })
     .catch(function () {
+        sinConsultas.style.display = "none";
         error.innerText = "Error al conectar con el servidor";
     });
 
