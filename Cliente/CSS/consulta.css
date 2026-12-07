@@ -199,3 +199,35 @@ label[for="checkbox-linea"],
     font-weight: bold;
     margin: 10px 0;
 }
+
+/* Cada fila de medicamento en la lista */
+#listaMedicacion li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #d9e2e7;
+}
+
+/* Quitamos la línea divisoria del último medicamento */
+#listaMedicacion li:last-child {
+    border-bottom: none;
+}
+
+/* Botón rojo para quitar un medicamento de la lista */
+.btn-quitar {
+    background-color: #b42318;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 12px;
+}
+
+/* Efecto al pasar el ratón por encima */
+.btn-quitar:hover {
+    background-color: #8a1b12;
+}

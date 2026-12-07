@@ -302,9 +302,10 @@ function mostrarListaMedicacion() {
         let nodoTexto = document.createTextNode(descripcion);
         li.appendChild(nodoTexto);
 
-        // Boton para eliminar linea de la lista.
+     // Boton para eliminar linea de la lista.
         let btnQuitar = document.createElement("button");
         btnQuitar.type = "button";
+        btnQuitar.className = "btn-quitar";
         btnQuitar.appendChild(document.createTextNode("Quitar"));
         btnQuitar.onclick = function () {
             quitarMedicacionDeLista(i);
