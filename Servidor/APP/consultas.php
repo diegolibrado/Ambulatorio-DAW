@@ -35,7 +35,7 @@ function obtenerConsultaPorId($conexion, $idConsulta) {
  * @param mixed $idConsulta ID de la consulta que queremos comprobar
  * @param mixed $idMedico ID del médico que queremos comprobar
  */
-function consultaPerteneceMedico($conexion, $idConsulta, $idMedico) {
+function consultaPerteneceAMedico($conexion, $idConsulta, $idMedico) {
     $sql = "SELECT id
             FROM consulta
             WHERE id = :id_consulta
