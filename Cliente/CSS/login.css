@@ -95,11 +95,12 @@ button:hover {
     margin: 0 0 12px;
 }
 
-/* Los dos botones de rol, uno al lado del otro */
+/* Los dos selectores tipo pestaña sobre una misma línea suave */
 .roles {
     display: flex;
-    gap: 12px;
+    gap: 0;
     margin-bottom: 20px;
+    border-bottom: 1px solid #e3eaee;
 }
 
 /* Cada opción ocupa la mitad */
@@ -113,19 +114,27 @@ button:hover {
     display: none;
 }
 
-/* El texto con forma de botón */
+/* Estado normal: sin caja, texto suave y transición fluida */
 .roles span {
     display: block;
-    padding: 14px;
+    padding: 13px 10px;
     text-align: center;
-    border: 1px solid #d9e2e7;
-    border-radius: 8px;
+    color: #6b7d88;
+    border-radius: 8px 8px 0 0;
     cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-/* El que está marcado se pinta de azul clarito */
+/* Hover muy sutil al pasar el ratón */
+.roles span:hover {
+    color: #0f6e8c;
+    background: linear-gradient(to top, rgba(15, 110, 140, 0.05) 0%, rgba(15, 110, 140, 0) 75%);
+}
+
+/* Opción activa: raya fina de 2px abajo y degradado suave hacia arriba */
 .roles input:checked + span {
-    background-color: #e6f3f7;
-    border-color: #0f6e8c;
     color: #0b5068;
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 #0f6e8c;
+    background: linear-gradient(to top, rgba(15, 110, 140, 0.12) 0%, rgba(15, 110, 140, 0) 75%);
 }

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../CSS/consulta.css">
+    <title>Consultas</title>
+</head>
+<body>
+    <!-- Cabecera -->
+    <header class="cabecera">
+    <div class="logo">✚</div>
+    <div>
+        <h1>Ambulatorio</h1>
+        <p>Consulta médica — Quintanilla del Matojo</p>
+    </div>
+    <button type="button" id="btnCerrarSesion">Cerrar sesión</button>
+</header>
+
+    <main class="contenedor">
+        <!-- Informacion que NO SE PUEDE EDITAR -->
+        <section class="bloque" id="infoNoEditable">
+            <h2>Información de la consulta</h2>
+            <p><strong>Médico:</strong> <span id="medico">Cargando...</span></p>
+            <p><strong>Paciente:</strong> <span id="paciente">Cargando...</span></p>
+            <p><strong>Fecha:</strong> <span id="fecha">Cargando...</span></p>
+        </section>
+
+        <!-- Informacion EDITABLE -->
+        <form id="formConsulta">
+            <!-- Sintomatologia aparece lo que puso el cliente (y el medico puede editarlo)  -->
+            <section class="bloque">
+                <h2>Valoración</h2>
+
+                <label for="sintomatologia">Sintomatología</label>
+                <textarea id="sintomatologia" rows="4" cols=30 placeholder="Sintomas del paciente..."></textarea>
+
+                <!-- Diagnostico -->
+                <label for="diagnostico">Diagnostico</label>
+                <textarea id="diagnostico" rows="4" cols="30" placeholder="Decision final del medivo..."></textarea>
+            </section>
+
+            <!-- Medicacion -->
+            <section class="bloque">
+                <h2>Medicación</h2>
+            
+                <!-- Lista seleccionable de medicamentos -->
+                <label for="medicamento">Medicamento</label>
+                <select id="medicamento">
+                    <option value="">-- Selecciona un medicamento --</option>
+                    <!-- Las opciones las cargara JS desde el servidor -->
+                </select>
+
+                <!-- Textfield cantidad -->
+                <label for="cantidad">Cantidad</label>
+                <input type="text" id="cantidad" placeholder="Ej: media pastilla, un sobre">
+
+                <!-- Textfield frecuencia -->
+                <label for="frecuencia">Frecuencia</label>
+                <input type="text" id="frecuencia" placeholder="Ej: cada 8h, en las comidas, antes de dormir">
+
+                <!-- Textfield numero de dias -->
+                <label for="dias">Numero de dias</label>
+                <input type="text" id="dias" placeholder="Ej: 3 dias, 14 dias">
+
+                <!-- Checkbox medicacion cronica (si esta marcado, se ignoran los dias y se ponen 365) -->
+                <label for="checkbox-linea">
+                    <input type="checkbox" id="cronica">
+                    Medicacion cronica
+                </label>
+
+                <!-- Mensaje de error para la validacion de la medicacion -->
+                <p id="errorMedicacion" class="error"></p>
+
+                <!-- Boton para añadir a la liasta visible (type="button" para no enviar el formulario) -->
+                <button type="button" id="btnAnadirMedicacion">Añadir medicacion</button>
+
+                <!-- Lista visible en al propia pagina con la medicacion -->
+                <h3>Lista de medicacion</h3>
+                <ul id="listaMedicacion">
+                    <p>No tiene ningun medicamento recetado aún</p>
+                </ul>
+            </section>
+
+            <!-- Apartado PDF donde el medico puede subir ficheros para el paciente -->
+            <section class="bloque">
+                <h2>Documentacion para el paciente (PDF)</h2>
+                <label for="ficherosPDF">Subir ficheros PDF (receta, vacunas, menus...)</label><br>
+                <input type="file" id="ficherosPDF" accept=".pdf" multiple>
+            </section>
+
+            <!-- Derivar a especialista -->
+            <section class="bloque">
+                <h2>Derivar a especialista</h2>
+
+                <!-- Lista seleccinable con otros medicos y su especialidad (se rellena en el .js) -->
+                <label for="especialista">Especialista</label>
+                <select id="especialista">
+                    <option value="">-- No derivar --</option>
+                </select><br>
+
+                <!-- Calendatio para la fcha de derivacion (con restricciones) -->
+                <label for="fechaDerivacion">Fecha de la cita</label>
+                <input type="date" id="fechaDerivacion">
+
+                <!-- Mensajes de error adaptados ara la fecha de derivacion -->
+                <p id="errorDerivacion" class="error"></p>
+
+                <!-- Textarea para el motivo -->
+                <label for="motivoDerivacion">Motivo de la derivacion</label>
+                <textarea id="motivoDerivacion" rows="4" cols="30" placeholder="Indica el motivo o sintomas para el especialista"></textarea>           
+            </section>
+        
+            <!-- Mensaje general de exito o error al registrar la consulta -->
+            <p id="mensajeConsulta"></p>
+
+            <!-- Boton final que registra toda la consulta -->
+            <button type="submit" id="btnRegistrar">Registrar</button>
+        </form>
+    </main>
+
+    <script src="../JAVASCRIPT/consulta.js"></script>
+</body>
+</html>

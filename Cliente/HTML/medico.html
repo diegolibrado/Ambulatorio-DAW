@@ -1,11 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Médico</title>
+    <link rel="stylesheet" href="../CSS/medico.css">
+    <script src="../JAVASCRIPT/medico.js"></script>
 </head>
 <body>
-    <h1>Has entrado como MÉDICO</h1>
+
+    <header>
+        <div class="logo">+</div>
+        <h1>Ambulatorio</h1>
+        <span id="nombreMedicoCabecera">Nombre del médico</span>
+        <button type="button" id="btnSalir">Cerrar sesión</button>
+    </header>
+
+    <main>
+        <section>
+            <h2>Mis datos</h2>
+            <p><strong>Nombre:</strong> <span id="nombreMedico"></span></p>
+            <p><strong>Especialidad:</strong> <span id="especialidadMedico"></span></p>
+            <p><strong>Consultas esta semana (próximos 7 días):</strong> <span id="citasSemana">0</span></p>
+        </section>
+
+        <section>
+            <h2>Consultas de hoy</h2>
+            <table id="tablaConsultas">
+                <tr>
+                    <th>ID</th>
+                    <th>Paciente</th>
+                    <th>Sintomatología previa</th>
+                </tr>
+            </table>
+            <p id="sinConsultas"></p>
+            <p id="error"></p>
+        </section>
+    </main>
+
 </body>
 </html>

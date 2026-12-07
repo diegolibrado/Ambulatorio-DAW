@@ -134,3 +134,19 @@ document.getElementById("btnPedirCita").addEventListener("click", function () {
             }
         });
 });
+
+// Al pulsar el boton "Cerrar Sesión", llamamos al logout.php por metodo POST, y se cierra la sesion y nos manda al login.html
+document.getElementById("btnSalir").addEventListener("click", function () {
+    fetch("../../Servidor/PUBLIC/API/logout.php", {
+        method: "POST"
+    })
+        .then(function (respuesta) {
+            return respuesta.json();
+        })
+        .then(function (datos) {
+            window.location.href = "login.html";
+        })
+        .catch(function (){
+            window.location.href = "login.html";
+        });
+});

@@ -1,0 +1,201 @@
+/* Página entera: quitamos márgenes y ponemos el mismo fondo gris clarito */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f7;
+    color: #1f2a33;
+}
+
+/* Cabecera con el mismo degradado azul que login y paciente */
+header {
+    background: linear-gradient(#0f6e8c, #0b5068);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Cuadrado blanco con la cruz (por si lo añades igual que en paciente) */
+.logo {
+    background-color: white;
+    color: #0f6e8c;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+/* Título y subtítulo de la cabecera sin márgenes extra */
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+header p {
+    margin: 4px 0 0;
+    font-size: 14px;
+}
+
+/* Botón de cerrar sesión a la derecha: blanco con letras azules */
+#btnCerrarSesion {
+    margin-left: auto;
+    background-color: white;
+    color: #0f6e8c;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#btnCerrarSesion:hover {
+    background-color: #e6f3f7;
+}
+
+/* Contenido principal: centrado y con el mismo ancho máximo de 900px */
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Cada bloque es una tarjeta blanca con sombra suave */
+section {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Títulos de cada bloque en azul */
+h2 {
+    color: #0f6e8c;
+    margin-top: 0;
+}
+
+h3 {
+    color: #0f6e8c;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* Cada texto del formulario en negrita */
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Campos de texto, desplegables, áreas de texto y calendario */
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Campo deshabilitado (cuando se marca medicación crónica) */
+input:disabled {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+
+/* Subida de ficheros PDF */
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    background-color: #f2f5f7;
+    border: 1px dashed #0f6e8c;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* Línea del checkbox de medicación crónica */
+label[for="checkbox-linea"],
+.checkbox-linea {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+#cronica {
+    width: auto;
+    margin: 0;
+}
+
+/* Botones principales con el azul del portal */
+#btnAnadirMedicacion, #btnRegistrar {
+    background-color: #0f6e8c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#btnAnadirMedicacion:hover, #btnRegistrar:hover {
+    background-color: #0b5068;
+}
+
+/* Botón final Registrar a ancho completo para cerrar el formulario */
+#btnRegistrar {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* Lista visible de medicación añadida (mismo fondo gris que #detalleConsulta) */
+#listaMedicacion {
+    margin-top: 10px;
+    padding: 12px 15px;
+    background-color: #f2f5f7;
+    border-radius: 8px;
+    list-style: none;
+}
+
+#listaMedicacion:empty {
+    display: none;
+}
+
+#listaMedicacion p {
+    font-style: italic;
+}
+
+#listaMedicacion li {
+    padding: 8px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+#listaMedicacion li:last-child {
+    border-bottom: none;
+}
+
+/* Mensajes de error en rojo */
+.error {
+    color: red;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+/* Mensaje general al registrar la consulta */
+#mensajeConsulta {
+    font-weight: bold;
+    margin: 10px 0;
+}
