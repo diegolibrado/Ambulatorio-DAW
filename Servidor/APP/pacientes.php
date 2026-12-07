@@ -60,14 +60,15 @@ function pedirCita($conexion, $idPaciente, $idMedico, $fecha, $sintomas) {
 function validarFechaCita($fecha) {
     $hoy = date("Y-m-d");                              // hoy, p.ej. "2026-12-07"
     $maxima = date("Y-m-d", strtotime("+30 days"));    // hoy + 30 días
+    $timestamp = strtotime($fecha);
 
-    // Vacía, que no es una fecha o anterior a hoy
-    if ($fecha == "" || strtotime($fecha) == false || $fecha < $hoy) {
+    // Vacía, formato no válido (o fecha imposible como 2026-02-31) o anterior a hoy
+    if ($fecha == "" || $timestamp === false || date("Y-m-d", $timestamp) !== $fecha || $fecha < $hoy) {
         return "Fecha no válida";
     }
 
     // Día de la semana: 6 = sábado, 7 = domingo
-    $dia = date("N", strtotime($fecha));
+    $dia = date("N", $timestamp);
     if ($dia >= 6) {
         return "Por favor, elija un día laborable";
     }
