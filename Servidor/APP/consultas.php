@@ -21,7 +21,7 @@ function obtenerConsultaPorId($conexion, $idConsulta) {
             FROM consulta c
             INNER JOIN medico m ON c.id_medico = m.id
             INNER JOIN paciente p ON c.id_paciente = p.id
-            WHEREc.id = :id_consulta";
+            WHERE c.id = :id_consulta";
     
     $consulta = $conexion->prepare($sql);
     $consulta->execute([":id_consulta" => $idConsulta]);
@@ -47,7 +47,7 @@ function consultaPerteneceAMedico($conexion, $idConsulta, $idMedico) {
         ":id_medico" => $idMedico
     ]);
 
-    return ($consulta->fetch(PDO::FETCH_ASSOC));
+    return ($consulta->fetch(PDO::FETCH_ASSOC) !== false);
 }
 
 
@@ -122,7 +122,7 @@ function validarFechaDerivacion($fechaTexto) {
         return "No se puede derivar con más de 3 meses de antelación.";
     }
 
-    // Si lsa las validaciones no devuelve nada
+    // Si pasa las validaciones no devuelve nada
     return "";
 }
 
@@ -168,7 +168,7 @@ function validarDerivacion($conexion, $derivacion, $idMedicoActual) {
         $motivo = "";
     }
 
-    // Comprobamos que se haya seleccionado un médico válido y distinto al actual (devolvemos un array aasociativo dependiendo del resultado del condicional)
+    // Comprobamos que se haya seleccionado un médico válido y distinto al actual
     if ($idEspecialista === false || $idEspecialista <= 0) {
         return [
             "ok" => false,

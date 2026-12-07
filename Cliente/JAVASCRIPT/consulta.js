@@ -44,13 +44,13 @@ window.onload = function () {
     // Leemos lo que se pasa mediante GET en la url
     let consutaURL = location.search;
 
-    if(consutaURL != ""){
+    if (consutaURL != "") {
         let partesURL = consutaURL.split("=");
         idConsulta = partesURL[1];
     }
 
     // Controlamos que si se entra sin ?id = ..., se le devuelve a medico.html
-    if(idConsulta == null || idConsulta == ""){
+    if (idConsulta == null || idConsulta == "") {
         location.href = "medico.html";
         return;
     }
@@ -71,15 +71,15 @@ window.onload = function () {
  * FUNCIONES PARA PETICIONES
  */
 
-// Recupera los datos fijos, los sintomas previos y los especialistas
+// Recupera los datos fijos, los sintomas previos, las recetas guardadas y los especialistas
 function cargarDatosConsulta() {
     fetch("../../Servidor/PUBLIC/API/consulta.php?id=" + idConsulta)
-        .then(function (respuesta){
+        .then(function (respuesta) {
             return respuesta.json();
         })
         .then(function (datos) {
             // Si no hay sesion o la consulta no pertenece a este medico, volvemos al login
-            if(datos.ok == false) {
+            if (datos.ok == false) {
                 alert(datos.mensaje);
                 location.href = "login.html";
                 return;
@@ -90,18 +90,44 @@ function cargarDatosConsulta() {
             spanPaciente.textContent = datos.consulta.paciente;
             spanFecha.textContent = datos.consulta.fecha;
 
-            // Precargamos la sintomatologia en el textarea.
-            inputSintomatologia.value = datos.consulta.sintomatologia;
+            // Precargamos la sintomatologia y el diagnostico (si ya existia)
+            if (datos.consulta.sintomatologia != null) {
+                inputSintomatologia.value = datos.consulta.sintomatologia;
+            }
+            if (datos.consulta.diagnostico != null) {
+                inputDiagnostico.value = datos.consulta.diagnostico;
+            }
 
-            // Si la consulta ya estaba realizada, deshabilitamos Registrar
-            if(datos.consulta.estado == "realizada"){
-                mensajeConsulta.style.color = "#b42318";
-                mensajeConsulta.textContent = "Esta consulta ya fue registrada anteriormente";
-                btnRegistrar.disabled = true;
+            // Si la consulta ya tenia recetas guardadas, las cargamos en la lista editable
+            if (datos.recetas != null && datos.recetas.length > 0) {
+                listaRecetas = [];
+                for (let i = 0; i < datos.recetas.length; i++) {
+                    let r = datos.recetas[i];
+                    let esCronica = false;
+                    if (r.cronica == 1 || r.cronica == true) {
+                        esCronica = true;
+                    }
+
+                    listaRecetas.push({
+                        nombre_medicamento: r.nombre_medicamento,
+                        cantidad: r.cantidad,
+                        frecuencia: r.frecuencia,
+                        dias: parseInt(r.dias, 10),
+                        cronica: esCronica
+                    });
+                }
+                mostrarListaMedicacion();
+            }
+
+            // Si la consulta ya estaba registrada, avisamos pero dejamos editar durante el dia de hoy
+            if (datos.consulta.estado == "realizada") {
+                mensajeConsulta.style.color = "#0f6e8c";
+                mensajeConsulta.textContent = "Esta consulta ya fue registrada. Puedes modificar los datos o la medicación y volver a guardar.";
+                btnRegistrar.textContent = "Guardar cambios";
             }
 
             // Rellenamos el <select> de especialistas creando nodos DOM
-            for(let i = 0; i < datos.especialistas.length; i++){
+            for (let i = 0; i < datos.especialistas.length; i++) {
                 let esp = datos.especialistas[i];
                 let opcion = document.createElement("option");
                 opcion.value = esp.id;
@@ -123,8 +149,8 @@ function cargarCatalogoMedicamentos() {
             return respuesta.json();
         })
         .then(function (datos) {
-            if(datos.ok == true) {
-                for (let i = 0; i < datos.medicamentos.length; i++){
+            if (datos.ok == true) {
+                for (let i = 0; i < datos.medicamentos.length; i++) {
                     let med = datos.medicamentos[i];
                     let opcion = document.createElement("option");
                     opcion.value = med.nombre;
@@ -136,7 +162,7 @@ function cargarCatalogoMedicamentos() {
         })
         .catch(function () {
             errorMedicacion.textContent = "No se pudo cargar la lista de medicamentos.";
-        })
+        });
 }
 
 /**
@@ -186,14 +212,14 @@ function anadirMedicacionALista() {
     let esCronica = checkCronica.checked;
 
     // Comprobamos que cantidad y frecuencia no estan vacios
-    if(estaVacio(cantidad) || estaVacio(frecuencia)) {
+    if (estaVacio(cantidad) || estaVacio(frecuencia)) {
         errorMedicacion.textContent = "La cantidad y la frecuencia son campos obligatorios";
         return;
     }
 
     // Comprobamos que los textfield tienen menos de 100 caracteres
     if (cantidad.length >= 100 || frecuencia.length >= 100) {
-        errorMedicacion.textContent = "La cantidad y la frecuancia deben tener menos de 100 caracteres";
+        errorMedicacion.textContent = "La cantidad y la frecuencia deben tener menos de 100 caracteres";
         return;
     }
 
@@ -202,7 +228,7 @@ function anadirMedicacionALista() {
     if (esCronica == true) {
         diasNumero = 365;
     } else {
-        if (estaVacio(diasTexto)){
+        if (estaVacio(diasTexto)) {
             errorMedicacion.textContent = "El numero de dias es obligatorio si no es medicacion crónica.";
             return;
         }
@@ -231,7 +257,7 @@ function anadirMedicacionALista() {
     // Mostramos de nuevo la lista en la pantalla.
     mostrarListaMedicacion();
 
-    // Vaciamos los campos y ponemos los campos en el desplegable
+    // Vaciamos los campos y devolvemos el foco al desplegable
     selectMedicamento.selectedIndex = 0;
     inputCantidad.value = "";
     inputFrecuencia.value = "";
@@ -241,10 +267,10 @@ function anadirMedicacionALista() {
     selectMedicamento.focus();
 }
 
-// Mustra la lista de medicacion en el <ul> creando nodos DOM
+// Muestra la lista de medicacion en el <ul> creando nodos DOM
 function mostrarListaMedicacion() {
     // Borramos todos los nodos hijos del <ul> con removeChild
-    while (listaMedicacion.firstChild != null){
+    while (listaMedicacion.firstChild != null) {
         listaMedicacion.removeChild(listaMedicacion.firstChild);
     }
 
@@ -269,10 +295,10 @@ function mostrarListaMedicacion() {
             textoDias = item.dias + " dias.";
         }
 
-        let descripcion = item.nombre_medicamento 
-                          + " | Cantidad: " + item.cantidad 
-                          + " | Frecuencia: " + item.frecuencia 
-                          + " | Duración: " + textoDias + " ";
+        let descripcion = item.nombre_medicamento
+            + " | Cantidad: " + item.cantidad
+            + " | Frecuencia: " + item.frecuencia
+            + " | Duración: " + textoDias + " ";
         let nodoTexto = document.createTextNode(descripcion);
         li.appendChild(nodoTexto);
 
@@ -293,7 +319,7 @@ function mostrarListaMedicacion() {
 function quitarMedicacionDeLista(indiceABorrar) {
     let nuevaLista = [];
 
-    for (let i = 0; i < listaRecetas.length; i++){
+    for (let i = 0; i < listaRecetas.length; i++) {
         if (i != indiceABorrar) {
             nuevaLista.push(listaRecetas[i]);
         }
@@ -306,7 +332,7 @@ function quitarMedicacionDeLista(indiceABorrar) {
 /**
  * VALIDACION DE APARTADO DE DERIVACION
  */
-// Comprueba la fecha en cuanto el medico la selecciona en el calendatio
+// Comprueba la fecha en cuanto el medico la selecciona en el calendario
 function comprobarFechaDerivacionAlCambiar() {
     errorDerivacion.textContent = "";
 
@@ -318,16 +344,16 @@ function comprobarFechaDerivacionAlCambiar() {
     }
 }
 
-// Devuelve "" (vacio), si la fecha es valida, o el mensaje de error adaptado a cada medico.
+// Devuelve "" (vacio) si la fecha es valida, o el mensaje de error
 function validarFechaDerivacion(fechaTexto) {
-    // Partimos "YYYY´MM-DD" y creamos el objeto de tipo Date
+    // Partimos "YYYY-MM-DD" y creamos el objeto de tipo Date
     let partes = fechaTexto.split("-");
     let anio = parseInt(partes[0], 10);
     let mes = parseInt(partes[1], 10) - 1;
     let dia = parseInt(partes[2], 10);
     let fechaElegida = new Date(anio, mes, dia);
 
-    if(isNaN(fechaElegida)) {
+    if (isNaN(fechaElegida)) {
         return "Fecha no válida";
     }
 
@@ -335,7 +361,7 @@ function validarFechaDerivacion(fechaTexto) {
     hoy.setHours(0, 0, 0, 0);
 
     // Si es anterior al dia de hoy
-    if(fechaElegida < hoy) {
+    if (fechaElegida < hoy) {
         return "Fecha no valida";
     }
 
@@ -380,7 +406,7 @@ function registrarConsulta(evento) {
     let motivoDerivacion = inputMotivoDerivacion.value;
     let derivacion = null;
 
-    if(indiceEspecialista > 0 || fechaDerivacion != "" || !estaVacio(motivoDerivacion)) {
+    if (indiceEspecialista > 0 || fechaDerivacion != "" || !estaVacio(motivoDerivacion)) {
         if (indiceEspecialista == null || indiceEspecialista == 0) {
             errorDerivacion.textContent = "Selecciona un especialista para derivar al paciente.";
             return;
@@ -404,10 +430,10 @@ function registrarConsulta(evento) {
         };
     }
 
-    // Deshabilitamos el boton para evitar envio por duplicado
+    // Deshabilitamos el boton mientras se procesa la peticion
     btnRegistrar.disabled = true;
 
-    // Enviamos todo el paquete mediante en un JSON mediante FETCH
+    // Enviamos todo el paquete en JSON mediante FETCH
     fetch("../../Servidor/PUBLIC/API/consulta.php", {
         method: "POST",
         headers: {
@@ -428,11 +454,16 @@ function registrarConsulta(evento) {
         if (datos.ok == true) {
             mensajeConsulta.style.color = "#0f6e8c";
             mensajeConsulta.textContent = datos.mensaje;
+            btnRegistrar.textContent = "Guardar cambios";
+            // Limpiamos los campos de derivacion para no duplicar citas si vuelve a guardar cambios
+            selectEspecialista.selectedIndex = 0;
+            inputFechaDerivacion.value = "";
+            inputMotivoDerivacion.value = "";
         } else {
             mensajeConsulta.style.color = "#b42318";
             mensajeConsulta.textContent = datos.mensaje;
-            btnRegistrar.disabled = false;
         }
+        btnRegistrar.disabled = false;
     })
     .catch(function () {
         mensajeConsulta.style.color = "#b42318";

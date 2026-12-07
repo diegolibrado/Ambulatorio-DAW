@@ -20,7 +20,7 @@ function obtenerCatalogoMedicamentos($conexion) {
 }
 
 /**
- * Comprueba sin un medicamento concreto existe en la tabla medicamento
+ * Comprueba si un medicamento concreto existe en la tabla medicamento
  * @param mixed $conexion
  * @param mixed $nombreMedicamento
  * @return 
@@ -32,7 +32,7 @@ function existeMedicamento($conexion, $nombreMedicamento) {
     $consulta = $conexion->prepare($sql);
     $consulta->execute([":nombre" => $nombreMedicamento]);
 
-    // Si fetch() devuelve una fila, sifnifica que el medicamento existe
+    // Si fetch() devuelve una fila, significa que el medicamento existe
     $fila = $consulta->fetch(PDO::FETCH_ASSOC);
     return ($fila !== false);
 }
@@ -43,8 +43,8 @@ function existeMedicamento($conexion, $nombreMedicamento) {
  * @param mixed $receta
  * @return
  */
-function validarReceta ($conexion, $receta) {
-    // Comprobamos que el array pasado por paramtro sea valido
+function validarReceta($conexion, $receta) {
+    // Comprobamos que el array pasado por parametro sea valido
     if (!is_array($receta)) {
         return [
             "ok" => false,
@@ -52,7 +52,7 @@ function validarReceta ($conexion, $receta) {
         ];
     }
 
-    // Reogemos los campos del formulario
+    // Recogemos los campos del formulario
     $nombre = "";
     if (isset($receta["nombre_medicamento"])) {
         $nombre = trim($receta["nombre_medicamento"]);
@@ -81,21 +81,21 @@ function validarReceta ($conexion, $receta) {
             "mensaje" => "Debes indicar el nombre del medicamento"
         ];
     }
-    if(!existeMedicamento($conexion, $nombre)) {
+    if (!existeMedicamento($conexion, $nombre)) {
         return [
             "ok" => false,
             "mensaje" => "El medicamento '$nombre' no existe en el catalogo."
         ];
     }
 
-    // Cantidad obligatorioa y menos que 100 caracteres
+    // Cantidad obligatoria y menos de 100 caracteres
     if ($cantidad == "") {
         return [
             "ok" => false,
-            "mensaje" => "La cantidad del medicamento '$nombre'  es obligatoria."
+            "mensaje" => "La cantidad del medicamento '$nombre' es obligatoria."
         ];
     }
-    if(mb_strlen($cantidad, "UTF-8") >= 100) {
+    if (mb_strlen($cantidad, "UTF-8") >= 100) {
         return [
             "ok" => false,
             "mensaje" => "La cantidad del medicamento '$nombre' debe tener menos de 100 caracteres"
@@ -132,8 +132,8 @@ function validarReceta ($conexion, $receta) {
         $diasValidado = filter_var($receta["dias"], FILTER_VALIDATE_INT);
         if ($diasValidado === false || $diasValidado <= 0) {
             return [
-                 "ok" => false,
-                 "mensaje" => "Los dias de '$nombre' deben ser un numero entero positivo."
+                "ok" => false,
+                "mensaje" => "Los dias de '$nombre' deben ser un numero entero positivo."
             ];
         }
 
@@ -160,14 +160,14 @@ function validarReceta ($conexion, $receta) {
  * @return
  */
 function validarListaRecetas($conexion, $listaRecetas) {
-    // Si esta vacio o no es un array, es valido ya que una consulta puede no tener recetas
+    // Si esta vacio, es valido ya que una consulta puede no tener recetas
     if (empty($listaRecetas)) {
         return [
             "ok" => true,
             "recetas" => []
         ];
     }
-    if(!is_array($listaRecetas)) {
+    if (!is_array($listaRecetas)) {
         return [
             "ok" => false,
             "mensaje" => "La lista de medicamentos no tiene un formato valido."
@@ -188,7 +188,7 @@ function validarListaRecetas($conexion, $listaRecetas) {
         $recetaValida = $resultado["receta"];
         $nombre = $recetaValida["nombre_medicamento"];
 
-        // Comprobamos que noe ste repetido en esta misma consulta
+        // Comprobamos que no este repetido en esta misma consulta
         if (in_array($nombre, $nombresUsados)) {
             return [
                 "ok" => false,
@@ -204,6 +204,20 @@ function validarListaRecetas($conexion, $listaRecetas) {
         "ok" => true,
         "recetas" => $recetasLimpias
     ];
+}
+
+/**
+ * Elimina todas las recetas asociadas a una consulta (sirve para actualizar la lista al editar)
+ * @param mixed $conexion
+ * @param mixed $idConsulta
+ * @return
+ */
+function eliminarRecetasConsulta($conexion, $idConsulta) {
+    $sql = "DELETE FROM receta
+            WHERE id_consulta = :id_consulta";
+    $consulta = $conexion->prepare($sql);
+
+    return $consulta->execute([":id_consulta" => $idConsulta]);
 }
 
 /**
@@ -229,20 +243,17 @@ function guardarRecetasConsulta($conexion, $idConsulta, $recetasValidadas, $fech
             (id_consulta, nombre_medicamento, cantidad, frecuencia, dias, cronica, fecha_inicio, fecha_fin)
             VALUES
             (:id_consulta, :nombre_medicamento, :cantidad, :frecuencia, :dias, :cronica, :fecha_inicio, :fecha_fin)";
-    
 
     $consulta = $conexion->prepare($sql);
-    
+
     foreach ($recetasValidadas as $receta) {
-        // Caluclamos la decha de fin sumando los dias de tratamiento a la fecha de inicio
+        // Calculamos la fecha de fin sumando los dias de tratamiento a la fecha de inicio
         $objetoFecha = new DateTime($fechaInicio);
-        // Sumamos los dias
         $objetoFecha->modify("+" . $receta["dias"] . " days");
         $fechaFin = $objetoFecha->format("Y-m-d");
 
-        // En MySQL el campo boolean se guarda como 1 o 0, asi que lo hacemos asi
+        // En MySQL el campo boolean se guarda como 1 o 0
         $esCronicaInt = 0;
-
         if ($receta["cronica"]) {
             $esCronicaInt = 1;
         }
@@ -256,7 +267,7 @@ function guardarRecetasConsulta($conexion, $idConsulta, $recetasValidadas, $fech
             ":cronica" => $esCronicaInt,
             ":fecha_inicio" => $fechaInicio,
             ":fecha_fin" => $fechaFin
-        ]);    
+        ]);
     }
     return true;
 }
@@ -281,10 +292,10 @@ function obtenerRecetasDeConsulta($conexion, $idConsulta) {
 /**
  * Recupera la medicacion unicamente de un paciente en concreto
  * @param mixed $conexion Conexion a la base de datos
- * @param mixed $idPaciente ID del paciende del que se quiere recuperar la medicacion
+ * @param mixed $idPaciente ID del paciente del que se quiere recuperar la medicacion
  * @return 
  */
-function obtenerMedicacionActivaPaciente($conexion, $idPaciente){
+function obtenerMedicacionActivaPaciente($conexion, $idPaciente) {
     $sql = "SELECT r.id_consulta, r.nombre_medicamento, r.cantidad, r.frecuencia, r.dias, r.cronica, r.fecha_inicio, r.fecha_fin
             FROM receta r
             INNER JOIN consulta c ON r.id_consulta = c.id
@@ -294,7 +305,7 @@ function obtenerMedicacionActivaPaciente($conexion, $idPaciente){
     $consulta = $conexion->prepare($sql);
     $consulta->execute([":id_paciente" => $idPaciente]);
 
-    return $consulta->fetchAll(PDO::FETCH_ASSOC);     
+    return $consulta->fetchAll(PDO::FETCH_ASSOC);
 }
 
 /**
@@ -307,15 +318,15 @@ function obtenerMedicacionActivaPaciente($conexion, $idPaciente){
  */
 function puedeVerRecetasConsulta($conexion, $idConsulta, $idUsuario, $tipoUsuario) {
     if ($tipoUsuario == "medico") {
-    $sql = "SELECT id
-            FROM consulta
-            WHERE id = :id_consulta
-            AND id_medico = :id_usuario";
+        $sql = "SELECT id
+                FROM consulta
+                WHERE id = :id_consulta
+                AND id_medico = :id_usuario";
     } else if ($tipoUsuario == "paciente") {
-    $sql = "SELECT id
-            FROM consulta
-            WHERE id = :id_consulta
-            AND id_paciente = :id_usuario";
+        $sql = "SELECT id
+                FROM consulta
+                WHERE id = :id_consulta
+                AND id_paciente = :id_usuario";
     } else {
         return false;
     }
@@ -326,5 +337,5 @@ function puedeVerRecetasConsulta($conexion, $idConsulta, $idUsuario, $tipoUsuari
         ":id_usuario" => $idUsuario
     ]);
 
-    return($consulta->fetch(PDO::FETCH_ASSOC) !== false);
+    return ($consulta->fetch(PDO::FETCH_ASSOC) !== false);
 }

@@ -14,7 +14,7 @@ verificarSesion("medico");
 $idMedico = (int) $_SESSION["id"];
 
 try {
-    // PETICIÓN GET: cargar datos de la consulta y especialistas para derivar
+    // PETICIÓN GET: cargar datos de la consulta, recetas guardadas y especialistas
     if ($_SERVER["REQUEST_METHOD"] == "GET") {
 
         // Comprobamos que llega el id de la consulta por URL
@@ -38,17 +38,19 @@ try {
             responderError("Esta consulta no es tuya", 403);
         }
 
-        // Obtenemos los especialistas para el desplegable
+        // Obtenemos los especialistas para el desplegable y las recetas ya guardadas
         $especialistas = obtenerEspecialistas($conexion, $idMedico);
+        $recetas = obtenerRecetasDeConsulta($conexion, $idConsulta);
 
         // Devolvemos la respuesta en JSON
         responderExito([
             "consulta" => $consulta,
-            "especialistas" => $especialistas
+            "especialistas" => $especialistas,
+            "recetas" => $recetas
         ]);
     }
 
-    // PETICIÓN POST: registrar síntomas, diagnóstico, recetas y derivación
+    // PETICIÓN POST: registrar o actualizar síntomas, diagnóstico, recetas y derivación
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // Leemos el JSON que envía consulta.js
@@ -103,15 +105,10 @@ try {
             responderError("No tienes permiso para registrar esta consulta", 403);
         }
 
-        // Evitamos registrar dos veces una consulta ya realizada
-        if ($consulta["estado"] == "realizada") {
-            responderError("Esta consulta ya fue registrada anteriormente", 400);
-        }
-
-        // Comprobamos que la consulta es de hoy
+        // Comprobamos que la consulta es de hoy (se puede editar mientras sea el día de hoy)
         $hoy = date("Y-m-d");
         if ($consulta["fecha"] != $hoy) {
-            responderError("Solo se pueden registrar consultas de hoy", 400);
+            responderError("Solo se pueden registrar o modificar consultas de hoy", 400);
         }
 
         // Validamos la lista de medicamentos con la función de APP/medicamentos.php
@@ -132,7 +129,8 @@ try {
         // Guardamos el resultado de la consulta
         registrarResultadoConsulta($conexion, $idConsulta, $sintomatologia, $diagnostico);
 
-        // Guardamos las recetas validadas solo si el médico ha añadido alguna
+        // Borramos las recetas anteriores de esta consulta y guardamos la lista actual
+        eliminarRecetasConsulta($conexion, $idConsulta);
         if (count($validacionRecetas["recetas"]) > 0) {
             guardarRecetasConsulta($conexion, $idConsulta, $validacionRecetas["recetas"], $hoy);
         }
@@ -155,9 +153,14 @@ try {
         // Confirmamos todos los cambios en la base de datos
         $conexion->commit();
 
-        // Respondemos que todo ha ido bien
+        // Adaptamos el mensaje según si era la primera vez o una actualización
+        $mensaje = "Consulta registrada correctamente";
+        if ($consulta["estado"] == "realizada") {
+            $mensaje = "Consulta actualizada correctamente";
+        }
+
         responderExito([
-            "mensaje" => "Consulta registrada correctamente"
+            "mensaje" => $mensaje
         ]);
     }
 
