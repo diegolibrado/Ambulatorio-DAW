@@ -16,7 +16,7 @@ header {
     gap: 15px;
 }
 
-/* Cuadrado blanco con la cruz (por si lo añades igual que en paciente) */
+/* Cuadrado blanco con la cruz */
 .logo {
     background-color: white;
     color: #0f6e8c;
@@ -87,7 +87,7 @@ h3 {
 /* Cada texto del formulario en negrita */
 label {
     display: block;
-    margin-top: 10px;
+    margin-top: 12px;
     font-weight: bold;
 }
 
@@ -128,7 +128,7 @@ label[for="checkbox-linea"],
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 12px;
     cursor: pointer;
 }
 
@@ -138,7 +138,8 @@ label[for="checkbox-linea"],
 }
 
 /* Botones principales con el azul del portal */
-#btnAnadirMedicacion, #btnRegistrar {
+#btnAnadirMedicacion,
+#btnRegistrar {
     background-color: #0f6e8c;
     color: white;
     border: none;
@@ -149,7 +150,12 @@ label[for="checkbox-linea"],
     cursor: pointer;
 }
 
-#btnAnadirMedicacion:hover, #btnRegistrar:hover {
+#btnAnadirMedicacion {
+    margin-top: 12px;
+}
+
+#btnAnadirMedicacion:hover,
+#btnRegistrar:hover {
     background-color: #0b5068;
 }
 
@@ -158,7 +164,26 @@ label[for="checkbox-linea"],
     width: 100%;
     padding: 12px 20px;
     font-size: 16px;
+    margin-bottom: 12px;
+}
+
+/* Botón para volver al panel del médico (oculto hasta guardar cambios) */
+#btnVolverMedico {
+    display: none;
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: white;
+    color: #0f6e8c;
+    border: 2px solid #0f6e8c;
+    border-radius: 6px;
+    cursor: pointer;
     margin-bottom: 30px;
+}
+
+#btnVolverMedico:hover {
+    background-color: #e6f3f7;
 }
 
 /* Lista visible de medicación añadida (mismo fondo gris que #detalleConsulta) */
@@ -176,28 +201,6 @@ label[for="checkbox-linea"],
 
 #listaMedicacion p {
     font-style: italic;
-}
-
-#listaMedicacion li {
-    padding: 8px 0;
-    border-bottom: 1px solid #dddddd;
-}
-
-#listaMedicacion li:last-child {
-    border-bottom: none;
-}
-
-/* Mensajes de error en rojo */
-.error {
-    color: red;
-    font-weight: bold;
-    margin: 8px 0;
-}
-
-/* Mensaje general al registrar la consulta */
-#mensajeConsulta {
-    font-weight: bold;
-    margin: 10px 0;
 }
 
 /* Cada fila de medicamento en la lista */
@@ -230,4 +233,23 @@ label[for="checkbox-linea"],
 /* Efecto al pasar el ratón por encima */
 .btn-quitar:hover {
     background-color: #8a1b12;
+}
+
+/* Mensajes de error pegados debajo de cada campo */
+.error {
+    color: #b42318;
+    font-weight: bold;
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+
+/* Si no hay error, no ocupa espacio */
+.error:empty {
+    display: none;
+}
+
+/* Mensaje general al registrar la consulta */
+#mensajeConsulta {
+    font-weight: bold;
+    margin: 10px 0;
 }
