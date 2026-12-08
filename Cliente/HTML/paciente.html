@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../CSS/paciente.css">
 </head>
 <body>
-    <!-- Cabecera: logo, nombre del paciente y botón de salir -->
+
     <header>
         <span class="logo">✚</span>
         <h1>Ambulatorio</h1>
@@ -15,9 +15,9 @@
         <button id="btnSalir">Cerrar sesión</button>
     </header>
 
-    <!-- Contenido principal de la página -->
+
     <main>
-        <!-- 1. Datos del paciente -->
+        <!--Datos del paciente-->
         <section id="misDatos">
             <h2>Mis datos</h2>
             <p>Nombre: <span id="datoNombre"></span></p>
@@ -26,7 +26,7 @@
             <p>Sexo: <span id="datoSexo"></span></p>
         </section>
 
-        <!-- 2. Próximas citas -->
+        <!--Próximas citas -->
         <section id="proximasCitas">
             <h2>Próximas citas</h2>
             <table id="tablaCitas">
@@ -38,7 +38,7 @@
             </table>
         </section>
 
-        <!-- 3. Medicación actual -->
+        <!--Medicación actual -->
         <section id="medicacion">
             <h2>Medicación actual</h2>
             <table id="tablaMedicacion">
@@ -51,7 +51,7 @@
             </table>
         </section>
 
-        <!-- 4. Consultas pasadas -->
+        <!--Consultas pasadas -->
         <section id="consultasPasadas">
             <h2>Consultas pasadas</h2>
             <table id="tablaConsultas">
@@ -60,11 +60,11 @@
                     <th>Fecha</th>
                 </tr>
             </table>
-            <!-- Aquí sale la información de la consulta que se pulse -->
+    
             <div id="detalleConsulta">Pulsa una consulta para ver su información.</div>
         </section>
 
-        <!-- 5. Pedir cita -->
+        <!--Pedir cita -->
         <section id="pedirCita">
             <h2>Pedir cita</h2>
 
@@ -73,7 +73,6 @@
 
             <label for="fechaCita">Fecha:</label>
             <input type="date" id="fechaCita">
-            <!-- Aquí sale el mensaje de error justo debajo de la fecha -->
             <p id="mensajeFecha"></p>
 
             <label for="sintomas">Síntomas (opcional):</label>
