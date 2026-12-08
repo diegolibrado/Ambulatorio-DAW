@@ -1,4 +1,4 @@
-# Ambulatorio de Quintanilla del Matojo — Práctica Global 1T (2.º DAW)
+# Ambulatorio de Quintanilla del Matojo — Práctica Cliente-Servidor (2.º DAW)
 
 Portal web para la gestión de citas, consultas médicas, recetas y derivaciones a especialistas del ambulatorio de Quintanilla del Matojo. El proyecto coordina la parte de **Entorno Cliente** (HTML, CSS y JavaScript con Fetch) y **Entorno Servidor** (PHP, PDO, sesiones y respuestas en JSON).
 
