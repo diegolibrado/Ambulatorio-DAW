@@ -1,69 +1,69 @@
- /* Página entera: quitamos márgenes y ponemos un fondo gris clarito */
- body {
-     margin: 0;
-     font-family: Arial, sans-serif;
-     background-color: #f2f5f7;
- }
-
- /* Cabecera con el mismo degradado azul que el login */
- header {
-     background: linear-gradient(#0f6e8c, #0b5068);
-     color: white;
-     padding: 15px 30px;
-     display: flex;
-     align-items: center;
-     gap: 15px;
- }
-
- /* Cuadrado blanco con la cruz, como en el login */
- .logo {
-     background-color: white;
-     color: #0f6e8c;
-     width: 40px;
-     height: 40px;
-     border-radius: 8px;
-     display: flex;
-     justify-content: center;
-     align-items: center;
-     font-size: 24px;
+/* Página entera: quitamos márgenes y ponemos un fondo gris clarito */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f7;
 }
 
- /* El nombre se va a la derecha y empuja el botón con él */
- #nombrePaciente {
-     margin-left: auto;
- }
+/* Cabecera con el mismo degradado azul que el login */
+header {
+    background: linear-gradient(#0f6e8c, #0b5068);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
 
- /* Botón de cerrar sesión: blanco con letras azules */
- #btnSalir {
-     background-color: white;
-     color: #0f6e8c;
-     border: none;
-     border-radius: 6px;
-     padding: 8px 15px;
-     font-weight: bold;
-     cursor: pointer;
- }
+/* Cuadrado blanco con la cruz, como en el login */
+.logo {
+    background-color: white;
+    color: #0f6e8c;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
 
- /* Contenido: centrado y con un ancho máximo */
- main {
-     max-width: 900px;
-     margin: 30px auto;
-     padding: 0 20px;
- }
+/* El nombre se va a la derecha y empuja el botón con él */
+#nombrePaciente {
+    margin-left: auto;
+}
 
- /* Cada bloque es una tarjeta blanca, como la del login */
- section {
-     background-color: white;
-     border-radius: 10px;
-     padding: 20px;
-     margin-bottom: 20px;
-     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
- }
+/* Botón de cerrar sesión: blanco con letras azules */
+#btnSalir {
+    background-color: white;
+    color: #0f6e8c;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
- /* Títulos de cada bloque en azul */
- h2 {
-     color: #0f6e8c;
-     margin-top: 0;
+/* Contenido: centrado y con un ancho máximo */
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Cada bloque es una tarjeta blanca, como la del login */
+section {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Títulos de cada bloque en azul */
+h2 {
+    color: #0f6e8c;
+    margin-top: 0;
 }
 
 /* Tablas: ocupan todo el ancho y sin huecos entre celdas */
@@ -107,6 +107,7 @@ select, textarea {
     margin-top: 5px;
     border: 1px solid #cccccc;
     border-radius: 6px;
+    box-sizing: border-box;
 }
 
 /* Calendario, mismo estilo que los otros campos */
@@ -117,14 +118,21 @@ select, textarea {
     border-radius: 6px;
 }
 
-/* Mensaje de error de la fecha en rojo */
+/* Mensaje de error pegado debajo de la fecha */
 #mensajeFecha {
-    color: red;
+    color: #b42318;
     font-weight: bold;
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+
+#mensajeFecha:empty {
+    display: none;
 }
 
 /* Botón PEDIR CITA con el azul del login */
 #btnPedirCita {
+    margin-top: 14px;
     background-color: #0f6e8c;
     color: white;
     border: none;

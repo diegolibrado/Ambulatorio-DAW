@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../CSS/paciente.css">
 </head>
 <body>
-    <!-- Cabecera: logo, nombre del paciente y botón de salir -->
+
     <header>
         <span class="logo">✚</span>
         <h1>Ambulatorio</h1>
@@ -15,9 +15,9 @@
         <button id="btnSalir">Cerrar sesión</button>
     </header>
 
-    <!-- Contenido principal de la página -->
+
     <main>
-        <!-- 1. Datos del paciente -->
+        <!--Datos del paciente-->
         <section id="misDatos">
             <h2>Mis datos</h2>
             <p>Nombre: <span id="datoNombre"></span></p>
@@ -26,68 +26,60 @@
             <p>Sexo: <span id="datoSexo"></span></p>
         </section>
 
-
-        <!-- 2. Próximas citas -->
+        <!--Próximas citas -->
         <section id="proximasCitas">
             <h2>Próximas citas</h2>
-          <table id="tablaCitas">
-              <tr>
-                  <th>ID</th>
-                  <th>Médico</th>
-                  <th>Fecha</th>
-              </tr>
+            <table id="tablaCitas">
+                <tr>
+                    <th>ID</th>
+                    <th>Médico</th>
+                    <th>Fecha</th>
+                </tr>
             </table>
         </section>
 
-
-        <!-- 3. Medicación actual -->
+        <!--Medicación actual -->
         <section id="medicacion">
             <h2>Medicación actual</h2>
-          <table id="tablaMedicacion">
-              <tr>
-                  <th>Medicamento</th>
-                  <th>Cantidad</th>
-                  <th>Frecuencia</th>
-                  <th>Hasta</th>
-              </tr>
+            <table id="tablaMedicacion">
+                <tr>
+                    <th>Medicamento</th>
+                    <th>Cantidad</th>
+                    <th>Frecuencia</th>
+                    <th>Hasta</th>
+                </tr>
             </table>
         </section>
 
+        <!--Consultas pasadas -->
+        <section id="consultasPasadas">
+            <h2>Consultas pasadas</h2>
+            <table id="tablaConsultas">
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                </tr>
+            </table>
+    
+            <div id="detalleConsulta">Pulsa una consulta para ver su información.</div>
+        </section>
 
-        <!-- 4. Consultas pasadas -->
-      <section id="consultasPasadas">
-          <h2>Consultas pasadas</h2>
-          <table id="tablaConsultas">
-              <tr>
-                  <th>ID</th>
-                  <th>Fecha</th>
-              </tr>
-          </table>
-          <!-- Aquí sale la información de la consulta que se pulse -->
-          <div id="detalleConsulta">Pulsa una consulta para ver su información.</div>
-      </section>
+        <!--Pedir cita -->
+        <section id="pedirCita">
+            <h2>Pedir cita</h2>
 
+            <label for="selectMedico">Médico:</label>
+            <select id="selectMedico"></select>
 
-      <!-- 5. Pedir cita -->
-      <section id="pedirCita">
-          <h2>Pedir cita</h2>
+            <label for="fechaCita">Fecha:</label>
+            <input type="date" id="fechaCita">
+            <p id="mensajeFecha"></p>
 
-          <label for="selectMedico">Médico:</label>
-          <select id="selectMedico"></select>
+            <label for="sintomas">Síntomas (opcional):</label>
+            <textarea id="sintomas"></textarea>
 
-          <label for="fechaCita">Fecha:</label>
-          <input type="date" id="fechaCita">
-
-          <label for="sintomas">Síntomas (opcional):</label>
-          <textarea id="sintomas"></textarea>
-
-          <!-- Aquí sale el mensaje de error de la fecha -->
-          <p id="mensajeFecha"></p>
-
-          <button id="btnPedirCita">PEDIR CITA</button>
-      </section>
-
-
+            <button id="btnPedirCita">PEDIR CITA</button>
+        </section>
     </main>
 
     <script src="../JAVASCRIPT/paciente.js"></script>
